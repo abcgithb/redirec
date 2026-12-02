@@ -1,0 +1,4537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fieldwork — The Everyday Sports Guide</title>
+  <meta name="description" content="A practical, no-nonsense field guide to running, strength, cycling, swimming, tennis and hiking. Less hype. More play.">
+  <meta name="theme-color" content="#173428">
+  <meta property="og:title" content="Fieldwork — The Everyday Sports Guide">
+  <meta property="og:description" content="Less hype. More play. Practical guides, honest training advice and the gear that actually matters.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23173428'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Arial Black,Arial' font-size='38' fill='%23d8ff4a'%3EF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    /* ============================================================
+       TOKENS & BASE
+    ============================================================ */
+    :root {
+      --paper: #f3f0e6;
+      --paper-2: #eae5d7;
+      --paper-3: #f8f5ec;
+      --ink: #121511;
+      --ink-2: #1b1f1a;
+      --forest: #173428;
+      --forest-2: #204535;
+      --acid: #d8ff4a;
+      --orange: #ff5b35;
+      --muted: #666e62;
+      --line: rgba(18, 21, 17, .16);
+      --line-dark: rgba(243, 240, 230, .15);
+      --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+      --font-body: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --gutter: 32px;
+      --radius: 26px;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    h1, h2, h3, h4, p, figure, blockquote {
+      margin: 0;
+    }
+
+    ul, ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    ::selection {
+      background: var(--acid);
+      color: var(--ink);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 4px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .container,
+    .nav-shell {
+      width: min(1240px, calc(100% - (var(--gutter) * 2)));
+      margin-inline: auto;
+    }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 1000;
+      padding: 12px 18px;
+      border-radius: 8px;
+      background: var(--acid);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-decoration: none;
+      transform: translateY(-160%);
+      transition: transform .2s ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .svg-sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    /* ============================================================
+       SHARED COMPONENTS
+    ============================================================ */
+    .section {
+      padding: 112px 0;
+    }
+
+    .section-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section-kicker::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: currentColor;
+      opacity: .55;
+    }
+
+    .section-kicker.on-dark {
+      color: var(--acid);
+    }
+
+    .section-title {
+      max-width: 820px;
+      margin-top: 15px;
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5.4vw, 5.4rem);
+      font-weight: 400;
+      line-height: .92;
+      letter-spacing: -.02em;
+      text-transform: uppercase;
+    }
+
+    .section-title em {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      letter-spacing: -.02em;
+      text-transform: none;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 48px;
+      margin-bottom: 50px;
+    }
+
+    .section-head .section-title {
+      margin-top: 14px;
+    }
+
+    .section-intro {
+      max-width: 390px;
+      padding-bottom: 6px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      min-height: 54px;
+      padding: 0 26px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color .25s ease, color .25s ease, transform .25s var(--ease);
+    }
+
+    .btn:hover {
+      background: var(--acid);
+      color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .btn .btn-arrow {
+      font-size: 15px;
+      line-height: 1;
+      transition: transform .25s ease;
+    }
+
+    .btn:hover .btn-arrow {
+      transform: translate(2px, -2px);
+    }
+
+    .btn-acid {
+      background: var(--acid);
+      color: var(--ink);
+    }
+
+    .btn-acid:hover {
+      background: var(--paper);
+    }
+
+    .btn-dark {
+      background: var(--forest);
+      color: var(--paper);
+    }
+
+    .btn-dark:hover {
+      background: var(--ink);
+      color: var(--acid);
+    }
+
+    .btn-small {
+      min-height: 42px;
+      padding: 0 18px;
+      font-size: 9px;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+      border: 0;
+      border-bottom: 1px solid currentColor;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: gap .25s ease, opacity .25s ease;
+    }
+
+    .text-link:hover {
+      gap: 13px;
+      opacity: .65;
+    }
+
+    .js [data-reveal] {
+      transform: translateY(18px);
+      transition:
+        opacity .6s ease,
+        transform .75s var(--ease);
+      transition-delay: var(--delay, 0s);
+    }
+
+    .js [data-reveal].is-visible {
+      transform: none;
+    }
+
+    /* ============================================================
+       HEADER
+    ============================================================ */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      padding: 16px 0;
+      transition: background-color .3s ease, padding .3s ease, border-color .3s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.is-scrolled {
+      padding: 9px 0;
+      background: rgba(243, 240, 230, .9);
+      border-bottom-color: var(--line);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex: none;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--forest);
+      color: var(--acid);
+      font-family: var(--font-display);
+      font-size: 21px;
+      line-height: 1;
+      letter-spacing: -.06em;
+      transform: rotate(-4deg);
+      transition: transform .3s var(--ease), background-color .3s ease;
+    }
+
+    .brand:hover .brand-mark {
+      transform: rotate(2deg);
+      background: var(--ink);
+    }
+
+    .brand-word {
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font-display);
+      font-size: 18px;
+      line-height: 1;
+      letter-spacing: .055em;
+    }
+
+    .brand-word small {
+      margin-top: 4px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 7px;
+      font-weight: 400;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2.4vw, 34px);
+    }
+
+    .main-nav > a:not(.mobile-nav-cta) {
+      position: relative;
+      padding: 8px 0;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color .2s ease;
+    }
+
+    .main-nav > a:not(.mobile-nav-cta)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 2px;
+      left: 0;
+      height: 1px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .3s var(--ease);
+    }
+
+    .main-nav > a:not(.mobile-nav-cta):hover,
+    .main-nav > a:not(.mobile-nav-cta).is-active {
+      color: var(--ink);
+    }
+
+    .main-nav > a:not(.mobile-nav-cta):hover::after,
+    .main-nav > a:not(.mobile-nav-cta).is-active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .nav-cta {
+      flex: none;
+      min-height: 42px;
+      padding: 0 17px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--forest);
+      color: var(--acid);
+    }
+
+    .mobile-nav-cta {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 17px;
+      height: 1.5px;
+      margin: 4px auto;
+      background: var(--ink);
+      transition: transform .3s var(--ease), opacity .2s ease;
+    }
+
+    .site-header.nav-open .menu-toggle span:first-child {
+      transform: translateY(2.75px) rotate(45deg);
+    }
+
+    .site-header.nav-open .menu-toggle span:last-child {
+      transform: translateY(-2.75px) rotate(-45deg);
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      position: relative;
+      padding: 158px 0 84px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 12%;
+      left: -12%;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      border: 1px solid rgba(23, 52, 40, .09);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      align-items: center;
+      gap: clamp(40px, 6vw, 84px);
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 0 4px rgba(255, 91, 53, .14);
+      animation: statusPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes statusPulse {
+      50% {
+        box-shadow: 0 0 0 8px rgba(255, 91, 53, 0);
+      }
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      margin: 22px 0 28px;
+      font-family: var(--font-display);
+      font-size: clamp(4.2rem, 6.8vw, 6.9rem);
+      font-weight: 400;
+      line-height: .88;
+      letter-spacing: -.025em;
+      text-transform: uppercase;
+    }
+
+    .hero-line {
+      display: block;
+    }
+
+    .outline {
+      color: transparent;
+      -webkit-text-stroke: 2px var(--ink);
+      text-stroke: 2px var(--ink);
+    }
+
+    .hero-lede {
+      max-width: 525px;
+      color: #4f574d;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-top: 32px;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 38px;
+      max-width: 540px;
+      margin-top: 44px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .hero-meta div {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero-meta strong {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .hero-meta span {
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 610px;
+    }
+
+    .hero-sun {
+      position: absolute;
+      top: -4%;
+      right: -8%;
+      width: 86%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--acid);
+      z-index: 0;
+    }
+
+    .hero-main {
+      position: relative;
+      z-index: 2;
+      width: 78%;
+      margin-left: auto;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 26px;
+      background: var(--forest);
+      box-shadow: 0 28px 60px rgba(18, 21, 17, .17);
+      transform: rotate(1.5deg);
+    }
+
+    .hero-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(.9) contrast(1.03);
+      transition: transform 1.2s var(--ease);
+    }
+
+    .hero-visual:hover .hero-main img {
+      transform: scale(1.025);
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(7, 11, 8, .82), transparent 46%);
+      pointer-events: none;
+    }
+
+    .hero-main figcaption {
+      position: absolute;
+      z-index: 2;
+      right: 18px;
+      bottom: 16px;
+      left: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .hero-small {
+      position: absolute;
+      z-index: 3;
+      bottom: 28px;
+      left: 0;
+      width: 44%;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 6px solid var(--paper);
+      border-radius: 20px;
+      background: var(--forest);
+      box-shadow: 0 18px 44px rgba(18, 21, 17, .18);
+      transform: rotate(-2.5deg);
+    }
+
+    .hero-small img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s var(--ease);
+    }
+
+    .hero-visual:hover .hero-small img {
+      transform: scale(1.04);
+    }
+
+    .hero-small span {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      padding: 5px 8px;
+      border-radius: 3px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 7px;
+      font-weight: 500;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .hero-sticker {
+      position: absolute;
+      z-index: 4;
+      right: -4%;
+      bottom: 4%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 176px;
+      height: 176px;
+      padding: 18px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--paper);
+      text-align: center;
+      transform: rotate(6deg);
+      box-shadow: 0 20px 40px rgba(18, 21, 17, .24);
+    }
+
+    .hero-sticker > span {
+      color: var(--acid);
+      font-family: var(--font-mono);
+      font-size: 7px;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .hero-sticker strong {
+      margin: 7px 0 5px;
+      font-family: var(--font-display);
+      font-size: 50px;
+      font-weight: 400;
+      line-height: .9;
+      letter-spacing: -.02em;
+    }
+
+    .hero-sticker strong small {
+      color: var(--acid);
+      font-size: 20px;
+    }
+
+    .hero-sticker p {
+      color: rgba(243, 240, 230, .65);
+      font-size: 9px;
+      line-height: 1.45;
+    }
+
+    /* ============================================================
+       TICKER
+    ============================================================ */
+    .ticker {
+      overflow: hidden;
+      padding: 15px 0 14px;
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 34s linear infinite;
+    }
+
+    .ticker:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-group {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      padding-right: 30px;
+    }
+
+    .ticker-group span {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .ticker-group i {
+      width: 5px;
+      height: 5px;
+      flex: none;
+      border-radius: 50%;
+      background: var(--acid);
+    }
+
+    @keyframes tickerMove {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ============================================================
+       MANIFESTO
+    ============================================================ */
+    .manifesto {
+      background: var(--acid);
+      border-bottom: 1px solid rgba(18, 21, 17, .12);
+    }
+
+    .manifesto-inner {
+      display: grid;
+      grid-template-columns: 150px 1fr 74px;
+      align-items: center;
+      gap: 32px;
+      padding: 50px 0;
+    }
+
+    .manifesto-label {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: .13em;
+      line-height: 1.6;
+      text-transform: uppercase;
+    }
+
+    .manifesto p {
+      max-width: 950px;
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4vw, 3.65rem);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -.01em;
+      text-transform: uppercase;
+    }
+
+    .manifesto p em {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      letter-spacing: -.02em;
+      text-transform: none;
+    }
+
+    .manifesto-arrow {
+      display: grid;
+      place-items: center;
+      width: 62px;
+      height: 62px;
+      margin-left: auto;
+      border: 1px solid rgba(18, 21, 17, .4);
+      border-radius: 50%;
+      font-size: 24px;
+      transform: rotate(8deg);
+    }
+
+    /* ============================================================
+       SPORTS
+    ============================================================ */
+    .sports {
+      background: linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+    }
+
+    .sport-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1px;
+      margin-bottom: 28px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--line);
+    }
+
+    .sport-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 58px;
+      padding: 10px 12px;
+      border: 0;
+      background: var(--paper-3);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    .sport-tab svg {
+      width: 18px;
+      height: 18px;
+      flex: none;
+    }
+
+    .sport-tab:hover {
+      background: #fffdf6;
+      color: var(--ink);
+    }
+
+    .sport-tab.is-active {
+      background: var(--forest);
+      color: var(--paper);
+    }
+
+    .sport-tab.is-active svg {
+      color: var(--acid);
+    }
+
+    .sport-panel {
+      display: grid;
+      grid-template-columns: 1.02fr .98fr;
+      min-height: 590px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: var(--paper-3);
+      transition: background-color .3s ease;
+    }
+
+    .sport-image-wrap {
+      position: relative;
+      min-height: 590px;
+      overflow: hidden;
+      background: var(--forest);
+      transition: opacity .18s ease, transform .18s ease;
+    }
+
+    .sport-image-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 11, 8, .24), transparent 32%, transparent 70%, rgba(7, 11, 8, .28));
+      pointer-events: none;
+    }
+
+    .sport-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity .18s ease, transform .7s var(--ease);
+    }
+
+    .sport-panel:hover .sport-image-wrap img {
+      transform: scale(1.018);
+    }
+
+    .sport-image-tag {
+      position: absolute;
+      z-index: 2;
+      top: 20px;
+      left: 20px;
+      padding: 8px 11px;
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 4px;
+      background: rgba(10, 15, 11, .55);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .sport-image-note {
+      position: absolute;
+      z-index: 2;
+      right: 20px;
+      bottom: 18px;
+      color: rgba(255, 255, 255, .72);
+      font-family: var(--font-mono);
+      font-size: 7px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+
+    .sport-content {
+      display: flex;
+      flex-direction: column;
+      padding: clamp(32px, 4vw, 54px);
+      transition: opacity .18s ease, transform .18s ease;
+    }
+
+    .sport-panel.is-swapping .sport-content,
+    .sport-panel.is-swapping .sport-image-wrap {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .sport-content-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .sport-num {
+      color: var(--orange);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .1em;
+    }
+
+    .sport-label {
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .sport-content h3 {
+      margin-bottom: 14px;
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 4.7vw, 5rem);
+      font-weight: 400;
+      line-height: .9;
+      letter-spacing: -.02em;
+      text-transform: uppercase;
+    }
+
+    .sport-desc {
+      max-width: 470px;
+      color: #4f574d;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .sport-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 24px 0;
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sport-stats div {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sport-stats span {
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 7px;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .sport-stats strong {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .sport-steps h4 {
+      margin-bottom: 9px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .sport-steps ul {
+      display: grid;
+      gap: 7px;
+    }
+
+    .sport-steps li {
+      position: relative;
+      padding-left: 17px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .sport-steps li::before {
+      content: "↗";
+      position: absolute;
+      top: 0;
+      left: 0;
+      color: var(--forest);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .sport-content .btn {
+      align-self: flex-start;
+      margin-top: auto;
+      padding-top: 14px;
+    }
+
+    .sport-content .btn {
+      margin-top: 24px;
+    }
+
+    /* ============================================================
+       PLAYBOOK
+    ============================================================ */
+    .playbook {
+      position: relative;
+      overflow: hidden;
+      padding: 110px 0 120px;
+      border-radius: 46px 46px 0 0;
+      background: var(--forest);
+      color: var(--paper);
+    }
+
+    .playbook::before {
+      content: "";
+      position: absolute;
+      top: -240px;
+      right: -180px;
+      width: 620px;
+      height: 620px;
+      border: 1px solid rgba(216, 255, 74, .13);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .playbook::after {
+      content: "";
+      position: absolute;
+      top: -120px;
+      right: -60px;
+      width: 380px;
+      height: 380px;
+      border: 1px solid rgba(216, 255, 74, .08);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .playbook .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .playbook .section-title em {
+      color: var(--acid);
+    }
+
+    .playbook .section-intro {
+      color: rgba(243, 240, 230, .62);
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 30px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .filter-label {
+      color: rgba(243, 240, 230, .62);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter-btn {
+      padding: 9px 15px;
+      border: 1px solid var(--line-dark);
+      border-radius: 999px;
+      background: transparent;
+      color: rgba(243, 240, 230, .65);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: rgba(243, 240, 230, .42);
+      color: var(--paper);
+    }
+
+    .filter-btn.is-active {
+      border-color: var(--acid);
+      background: var(--acid);
+      color: var(--ink);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .guide-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line-dark);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .035);
+      transition: transform .35s var(--ease), background-color .3s ease, border-color .3s ease;
+      animation: cardIn .4s var(--ease) both;
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+    }
+
+    .guide-card:hover {
+      border-color: rgba(243, 240, 230, .28);
+      background: rgba(255, 255, 255, .06);
+      transform: translateY(-5px);
+    }
+
+    .guide-card:focus-within {
+      outline: 2px solid var(--acid);
+      outline-offset: 4px;
+    }
+
+    .guide-media {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--forest-2);
+    }
+
+    .guide-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .8s var(--ease), filter .4s ease;
+      filter: saturate(.88);
+    }
+
+    .guide-card:hover .guide-media img {
+      transform: scale(1.045);
+      filter: saturate(1);
+    }
+
+    .guide-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 6px 9px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 3px;
+      background: rgba(8, 12, 9, .58);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 7px;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      -webkit-backdrop-filter: blur(7px);
+      backdrop-filter: blur(7px);
+    }
+
+    .guide-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 22px 22px 20px;
+    }
+
+    .guide-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: rgba(243, 240, 230, .62);
+      font-family: var(--font-mono);
+      font-size: 7px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .guide-meta span:first-child {
+      color: var(--acid);
+    }
+
+    .guide-title {
+      margin: 10px 0 9px;
+      font-family: var(--font-display);
+      font-size: 1.62rem;
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: .005em;
+      text-transform: uppercase;
+    }
+
+    .guide-link {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-align: left;
+      text-transform: inherit;
+      cursor: pointer;
+    }
+
+    .guide-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+
+    .guide-link:focus-visible {
+      outline: none;
+    }
+
+    .guide-excerpt {
+      color: rgba(243, 240, 230, .7);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .guide-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-dark);
+      color: rgba(243, 240, 230, .78);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .guide-foot .arrow {
+      color: var(--acid);
+      font-size: 15px;
+      transition: transform .25s ease;
+    }
+
+    .guide-card:hover .guide-foot .arrow {
+      transform: translate(2px, -2px);
+    }
+
+    /* ============================================================
+       MODAL
+    ============================================================ */
+    .guide-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 600;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 11, 8, .78);
+      -webkit-backdrop-filter: blur(9px);
+      backdrop-filter: blur(9px);
+    }
+
+    .guide-modal.is-open .modal-backdrop {
+      animation: fadeIn .25s ease both;
+    }
+
+    .modal-panel {
+      position: relative;
+      z-index: 1;
+      width: min(930px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      border-radius: 25px;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .35);
+      scrollbar-color: var(--forest) var(--paper-2);
+    }
+
+    .guide-modal.is-open .modal-panel {
+      animation: modalIn .42s var(--ease) both;
+    }
+
+    .modal-panel:focus-visible {
+      outline: 2px solid var(--acid);
+      outline-offset: -4px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(.985);
+      }
+    }
+
+    .modal-close {
+      position: fixed;
+      top: 28px;
+      right: 28px;
+      z-index: 3;
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border: 1px solid rgba(18, 21, 17, .15);
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 21px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color .2s ease, transform .2s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--acid);
+      transform: rotate(6deg);
+    }
+
+    .modal-media {
+      position: relative;
+      aspect-ratio: 16 / 7;
+      overflow: hidden;
+      background: var(--forest);
+    }
+
+    .modal-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8, 12, 9, .5), transparent 55%);
+    }
+
+    .modal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-category {
+      position: absolute;
+      z-index: 2;
+      bottom: 18px;
+      left: 24px;
+      padding: 7px 11px;
+      border-radius: 4px;
+      background: var(--acid);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .modal-content {
+      padding: 36px 46px 46px;
+    }
+
+    .modal-kicker {
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .modal-content h2 {
+      max-width: 720px;
+      margin: 12px 0 16px;
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4.6vw, 4rem);
+      font-weight: 400;
+      line-height: .94;
+      letter-spacing: -.01em;
+      text-transform: uppercase;
+    }
+
+    .modal-intro {
+      max-width: 730px;
+      color: #3f473d;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .modal-sections {
+      max-width: 740px;
+      margin-top: 12px;
+    }
+
+    .modal-sections h3 {
+      margin-top: 26px;
+      font-family: var(--font-display);
+      font-size: 1.42rem;
+      font-weight: 400;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .modal-sections p {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.75;
+    }
+
+    .modal-tip {
+      display: grid;
+      gap: 6px;
+      max-width: 740px;
+      margin-top: 30px;
+      padding: 20px 23px;
+      border-radius: 14px;
+      background: var(--acid);
+    }
+
+    .modal-tip span {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .modal-tip p {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       TRAINING
+    ============================================================ */
+    .training {
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .training-grid {
+      display: grid;
+      grid-template-columns: .88fr 1.12fr;
+      align-items: start;
+      gap: clamp(48px, 7vw, 92px);
+    }
+
+    .training-copy > p {
+      max-width: 470px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .principle-list {
+      margin-top: 38px;
+      border-top: 1px solid var(--line);
+    }
+
+    .principle {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 18px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .principle > span {
+      padding-top: 2px;
+      color: var(--orange);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .08em;
+    }
+
+    .principle h3 {
+      margin-bottom: 4px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .principle p {
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .coach-note {
+      margin-top: 30px;
+      padding-left: 18px;
+      border-left: 2px solid var(--acid);
+    }
+
+    .coach-note span {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .coach-note p {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      line-height: 1.3;
+    }
+
+    .pace-card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 4vw, 46px);
+      border-radius: 30px;
+      background: var(--ink);
+      color: var(--paper);
+      box-shadow: 0 24px 60px rgba(18, 21, 17, .15);
+    }
+
+    .pace-card::before {
+      content: "";
+      position: absolute;
+      top: -250px;
+      right: -190px;
+      width: 560px;
+      height: 560px;
+      border: 1px solid rgba(216, 255, 74, .16);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .pace-card::after {
+      content: "";
+      position: absolute;
+      top: -160px;
+      right: -100px;
+      width: 380px;
+      height: 380px;
+      border: 1px solid rgba(216, 255, 74, .08);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .pace-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .pace-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--acid);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .pace-top span:last-child {
+      color: rgba(243, 240, 230, .6);
+    }
+
+    .pace-card h3 {
+      max-width: 480px;
+      margin: 17px 0 12px;
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      font-weight: 400;
+      line-height: .94;
+      text-transform: uppercase;
+    }
+
+    .pace-card h3 em {
+      color: var(--acid);
+      font-family: var(--font-serif);
+      font-weight: 400;
+      text-transform: none;
+    }
+
+    .pace-intro {
+      max-width: 480px;
+      color: rgba(243, 240, 230, .68);
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .pace-form {
+      margin-top: 25px;
+    }
+
+    .field-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field label,
+    .field .field-label {
+      display: block;
+      margin-bottom: 7px;
+      color: rgba(243, 240, 230, .64);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      height: 48px;
+      padding: 0 12px;
+      border: 1px solid rgba(243, 240, 230, .17);
+      border-radius: 9px;
+      background: rgba(255, 255, 255, .055);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      transition: border-color .2s ease, background-color .2s ease;
+    }
+
+    .field select {
+      cursor: pointer;
+    }
+
+    .field select option {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .field select:hover,
+    .field input:hover {
+      border-color: rgba(243, 240, 230, .32);
+    }
+
+    .field select:focus,
+    .field input:focus {
+      border-color: var(--acid);
+      outline: none;
+      background: rgba(255, 255, 255, .08);
+    }
+
+    .time-inputs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .time-inputs input {
+      padding: 0 6px;
+      text-align: center;
+      -moz-appearance: textfield;
+    }
+
+    .time-inputs input::-webkit-outer-spin-button,
+    .time-inputs input::-webkit-inner-spin-button {
+      margin: 0;
+      -webkit-appearance: none;
+    }
+
+    .time-inputs span {
+      color: rgba(243, 240, 230, .6);
+      font-family: var(--font-mono);
+      font-size: 15px;
+    }
+
+    .pace-form .btn {
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    .form-error {
+      margin-top: 10px;
+      color: #ffb29e;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .pace-result {
+      margin-top: 22px;
+      padding: 20px;
+      border: 1px solid rgba(243, 240, 230, .13);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .045);
+    }
+
+    .pace-primary {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pace-primary > span,
+    .pace-secondary span {
+      color: rgba(243, 240, 230, .62);
+      font-family: var(--font-mono);
+      font-size: 7px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .pace-primary > div {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .pace-primary strong {
+      color: var(--acid);
+      font-family: var(--font-display);
+      font-size: clamp(3.3rem, 5vw, 4.6rem);
+      font-weight: 400;
+      line-height: .9;
+      letter-spacing: -.01em;
+    }
+
+    .pace-primary small {
+      color: rgba(243, 240, 230, .55);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .pace-secondary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(243, 240, 230, .1);
+    }
+
+    .pace-secondary div {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pace-secondary strong {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .pace-note {
+      margin-top: 12px;
+      color: rgba(243, 240, 230, .58);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    /* ============================================================
+       GEAR
+    ============================================================ */
+    .gear {
+      position: relative;
+      overflow: hidden;
+      background: var(--acid);
+    }
+
+    .gear::before {
+      content: "";
+      position: absolute;
+      top: -220px;
+      left: -180px;
+      width: 600px;
+      height: 600px;
+      border: 1px solid rgba(18, 21, 17, .13);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .gear::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -260px;
+      width: 500px;
+      height: 500px;
+      border: 1px solid rgba(18, 21, 17, .1);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .gear .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .gear-grid {
+      display: grid;
+      grid-template-columns: .94fr 1.06fr;
+      align-items: center;
+      gap: clamp(48px, 7vw, 92px);
+    }
+
+    .gear .section-kicker {
+      color: rgba(18, 21, 17, .6);
+    }
+
+    .gear .section-title {
+      max-width: 560px;
+    }
+
+    .gear-copy > p {
+      max-width: 470px;
+      margin-top: 22px;
+      color: rgba(18, 21, 17, .68);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .kit-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .kit-tab {
+      padding: 10px 18px;
+      border: 1px solid rgba(18, 21, 17, .28);
+      border-radius: 999px;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+    }
+
+    .kit-tab:hover {
+      border-color: var(--ink);
+    }
+
+    .kit-tab.is-active {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--acid);
+    }
+
+    .gear-rule {
+      max-width: 350px;
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(18, 21, 17, .22);
+    }
+
+    .gear-rule span {
+      display: block;
+      margin-bottom: 4px;
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      opacity: .56;
+    }
+
+    .gear-rule p {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      line-height: 1.35;
+    }
+
+    .kit-card {
+      padding: clamp(26px, 3.5vw, 36px);
+      border-radius: 28px;
+      background: var(--forest);
+      color: var(--paper);
+      box-shadow: 0 26px 60px rgba(18, 21, 17, .18);
+    }
+
+    .kit-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .kit-head > div > span {
+      color: var(--acid);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .kit-head h3 {
+      margin-top: 7px;
+      font-family: var(--font-display);
+      font-size: 2.1rem;
+      font-weight: 400;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .kit-count {
+      flex: none;
+      padding-top: 3px;
+      color: rgba(243, 240, 230, .65);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .08em;
+    }
+
+    .progress-track {
+      display: block;
+      width: 100%;
+      height: 5px;
+      margin-top: 20px;
+      overflow: hidden;
+      border: 0;
+      border-radius: 99px;
+      background: rgba(243, 240, 230, .14);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .progress-track::-webkit-progress-bar {
+      border-radius: 99px;
+      background: rgba(243, 240, 230, .14);
+    }
+
+    .progress-track::-webkit-progress-value {
+      border-radius: 99px;
+      background: var(--acid);
+      transition: width .35s var(--ease);
+    }
+
+    .progress-track::-moz-progress-bar {
+      border-radius: 99px;
+      background: var(--acid);
+    }
+
+    .kit-list {
+      margin-top: 12px;
+    }
+
+    .kit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line-dark);
+      cursor: pointer;
+    }
+
+    .kit-item:last-child {
+      border-bottom: 0;
+    }
+
+    .kit-check {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    .check-box {
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 21px;
+      height: 21px;
+      margin-top: 1px;
+      border: 1px solid rgba(243, 240, 230, .35);
+      border-radius: 5px;
+      transition: background-color .2s ease, border-color .2s ease;
+    }
+
+    .check-box::after {
+      content: "✓";
+      color: var(--forest);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      opacity: 0;
+      transform: scale(.6);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .kit-check:checked + .check-box {
+      border-color: var(--acid);
+      background: var(--acid);
+    }
+
+    .kit-check:checked + .check-box::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .kit-check:focus-visible + .check-box {
+      outline: 2px solid var(--acid);
+      outline-offset: 3px;
+    }
+
+    .kit-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .kit-name {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.45;
+      transition: color .2s ease;
+    }
+
+    .kit-note {
+      color: rgba(243, 240, 230, .6);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .kit-check:checked ~ .kit-copy .kit-name {
+      color: rgba(243, 240, 230, .42);
+      text-decoration: line-through;
+    }
+
+    .kit-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 17px;
+      padding-top: 15px;
+      border-top: 1px solid var(--line-dark);
+      color: rgba(243, 240, 230, .58);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .kit-reset {
+      flex: none;
+      padding: 0 0 2px;
+      border: 0;
+      border-bottom: 1px solid rgba(243, 240, 230, .35);
+      background: transparent;
+      color: rgba(243, 240, 230, .7);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color .2s ease, border-color .2s ease;
+    }
+
+    .kit-reset:hover {
+      color: var(--acid);
+      border-color: var(--acid);
+    }
+
+    /* ============================================================
+       NEWSLETTER
+    ============================================================ */
+    .newsletter {
+      position: relative;
+      overflow: hidden;
+      padding: 100px 0;
+      border-radius: 46px 46px 0 0;
+      background: var(--forest);
+      color: var(--paper);
+    }
+
+    .newsletter::before {
+      content: "";
+      position: absolute;
+      right: -150px;
+      bottom: -320px;
+      width: 760px;
+      height: 760px;
+      border-radius: 50%;
+      background: var(--acid);
+      opacity: .08;
+      pointer-events: none;
+    }
+
+    .newsletter::after {
+      content: "";
+      position: absolute;
+      top: 40px;
+      right: 8%;
+      width: 280px;
+      height: 280px;
+      border: 1px solid rgba(216, 255, 74, .16);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .newsletter-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      align-items: center;
+      gap: clamp(48px, 7vw, 90px);
+    }
+
+    .newsletter .section-title {
+      max-width: 690px;
+    }
+
+    .newsletter .section-title em {
+      color: var(--acid);
+    }
+
+    .newsletter-copy > p {
+      max-width: 470px;
+      margin-top: 22px;
+      color: rgba(243, 240, 230, .62);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .newsletter-panel {
+      padding: 31px;
+      border: 1px solid var(--line-dark);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .05);
+    }
+
+    .newsletter-panel > span {
+      color: var(--acid);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .newsletter-panel h3 {
+      margin: 9px 0 22px;
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 400;
+      line-height: 1.08;
+      text-transform: uppercase;
+    }
+
+    .email-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .email-row input {
+      width: 100%;
+      min-width: 0;
+      height: 49px;
+      padding: 0 15px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .email-row input::placeholder {
+      color: #8a9087;
+    }
+
+    .email-row input:focus {
+      border-color: var(--acid);
+      outline: none;
+    }
+
+    .email-row .btn {
+      flex: none;
+      min-height: 49px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 8px;
+    }
+
+    .form-note {
+      margin-top: 12px;
+      color: rgba(243, 240, 230, .58);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .newsletter .form-error {
+      margin-top: 8px;
+    }
+
+    .success-message {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--acid);
+      color: var(--ink);
+    }
+
+    .success-mark {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--acid);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .success-message strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 14px;
+    }
+
+    .success-message p {
+      color: rgba(18, 21, 17, .68);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       FAQ
+    ============================================================ */
+    .faq {
+      background: var(--paper);
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: .76fr 1.24fr;
+      align-items: start;
+      gap: clamp(48px, 7vw, 90px);
+    }
+
+    .faq-copy {
+      position: sticky;
+      top: 118px;
+    }
+
+    .faq-copy > p {
+      max-width: 390px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .faq-copy .text-link {
+      margin-top: 26px;
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-item summary {
+      position: relative;
+      padding: 23px 42px 23px 0;
+      list-style: none;
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: color .2s ease;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::before,
+    .faq-item summary::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 7px;
+      width: 14px;
+      height: 1.5px;
+      background: var(--ink);
+      transition: transform .3s var(--ease);
+    }
+
+    .faq-item summary::after {
+      transform: rotate(90deg);
+    }
+
+    .faq-item[open] summary {
+      color: var(--forest);
+    }
+
+    .faq-item[open] summary::after {
+      transform: rotate(0);
+    }
+
+    .faq-answer {
+      max-width: 650px;
+      padding: 0 42px 24px 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .site-footer {
+      padding: 62px 0 26px;
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .footer-main {
+      display: flex;
+      justify-content: space-between;
+      gap: 50px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .footer-brand {
+      max-width: 330px;
+    }
+
+    .footer-brand .brand {
+      color: var(--paper);
+    }
+
+    .footer-brand .brand-mark {
+      background: var(--acid);
+      color: var(--forest);
+    }
+
+    .footer-brand .brand-word small {
+      color: rgba(243, 240, 230, .42);
+    }
+
+    .footer-brand > p {
+      margin-top: 20px;
+      color: rgba(243, 240, 230, .55);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: clamp(40px, 6vw, 80px);
+    }
+
+    .footer-nav h4 {
+      margin-bottom: 13px;
+      color: rgba(243, 240, 230, .52);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 400;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .footer-nav a {
+      display: block;
+      width: fit-content;
+      margin: 8px 0;
+      color: rgba(243, 240, 230, .76);
+      font-size: 12px;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .footer-nav a:hover {
+      color: var(--acid);
+    }
+
+    .back-top {
+      align-self: flex-start;
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(243, 240, 230, .6);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .back-top:hover {
+      color: var(--acid);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      padding-top: 22px;
+      color: rgba(243, 240, 230, .48);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: .06em;
+      line-height: 1.7;
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1120px) {
+      .hero-grid {
+        gap: 42px;
+      }
+
+      .hero h1 {
+        font-size: clamp(4rem, 6.9vw, 6.2rem);
+      }
+
+      .hero-sticker {
+        right: -1%;
+      }
+
+      .training-grid,
+      .gear-grid,
+      .newsletter-inner,
+      .faq-grid {
+        gap: 50px;
+      }
+    }
+
+    @media (max-width: 1000px) {
+      .hero {
+        padding-top: 140px;
+      }
+
+      .hero-visual {
+        min-height: 560px;
+      }
+
+      .playbook .guide-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .sport-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .sport-image-wrap {
+        min-height: 0;
+        aspect-ratio: 16 / 10;
+      }
+
+      .sport-content {
+        min-height: 470px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .main-nav {
+        position: fixed;
+        top: 78px;
+        right: var(--gutter);
+        left: var(--gutter);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--paper-3);
+        box-shadow: 0 22px 50px rgba(18, 21, 17, .14);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: opacity .25s ease, visibility .25s ease, transform .25s var(--ease);
+      }
+
+      .site-header.nav-open .main-nav {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+
+      .main-nav > a:not(.mobile-nav-cta) {
+        padding: 13px 14px;
+        border-radius: 9px;
+        font-size: 10px;
+      }
+
+      .main-nav > a:not(.mobile-nav-cta):hover,
+      .main-nav > a:not(.mobile-nav-cta).is-active {
+        background: var(--paper-2);
+      }
+
+      .main-nav > a:not(.mobile-nav-cta)::after {
+        right: 14px;
+        bottom: 10px;
+        left: 14px;
+      }
+
+      .mobile-nav-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 48px;
+        margin-top: 8px;
+        border-radius: 9px;
+        background: var(--ink);
+        color: var(--acid);
+        font-family: var(--font-mono);
+        font-size: 9px;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+        flex: none;
+      }
+
+      .hero {
+        padding: 132px 0 74px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 62px;
+      }
+
+      .hero h1 {
+        max-width: 700px;
+        font-size: clamp(4.2rem, 11.4vw, 6.7rem);
+      }
+
+      .hero-lede {
+        max-width: 580px;
+      }
+
+      .hero-visual {
+        width: min(600px, 100%);
+        min-height: 640px;
+        margin-inline: auto;
+      }
+
+      .hero-sticker {
+        right: 0;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-intro {
+        max-width: 560px;
+        margin-top: 22px;
+      }
+
+      .section-head {
+        margin-bottom: 38px;
+      }
+
+      .sport-tabs {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .playbook {
+        border-radius: 36px 36px 0 0;
+      }
+
+      .training-grid,
+      .gear-grid,
+      .newsletter-inner,
+      .faq-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .training-copy,
+      .gear-copy {
+        max-width: 680px;
+      }
+
+      .pace-card {
+        max-width: 760px;
+      }
+
+      .faq-copy {
+        position: static;
+      }
+
+      .faq-copy > p {
+        max-width: 540px;
+      }
+
+      .footer-main {
+        flex-wrap: wrap;
+      }
+
+      .back-top {
+        order: 3;
+      }
+    }
+
+    @media (max-width: 700px) {
+      :root {
+        --gutter: 18px;
+      }
+
+      .section {
+        padding: 76px 0;
+      }
+
+      .playbook {
+        padding: 78px 0 86px;
+      }
+
+      .hero {
+        padding-top: 122px;
+        padding-bottom: 64px;
+      }
+
+      .brand-word {
+        font-size: 16px;
+      }
+
+      .hero h1 {
+        margin: 19px 0 23px;
+        font-size: clamp(3.2rem, 14.3vw, 4.7rem);
+      }
+
+      .outline {
+        -webkit-text-stroke-width: 1.5px;
+      }
+
+      .hero-lede {
+        font-size: 15px;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 17px;
+        margin-top: 26px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .hero-actions .text-link {
+        align-self: flex-start;
+      }
+
+      .hero-meta {
+        gap: 25px;
+        margin-top: 32px;
+      }
+
+      .hero-meta strong {
+        font-size: 1.7rem;
+      }
+
+      .hero-visual {
+        min-height: 480px;
+      }
+
+      .hero-main {
+        width: 82%;
+        border-radius: 20px;
+      }
+
+      .hero-small {
+        width: 45%;
+        border-width: 5px;
+      }
+
+      .hero-sticker {
+        width: 132px;
+        height: 132px;
+        padding: 13px;
+      }
+
+      .hero-sticker strong {
+        font-size: 38px;
+      }
+
+      .hero-sticker strong small {
+        font-size: 15px;
+      }
+
+      .hero-sticker p {
+        font-size: 7px;
+      }
+
+      .manifesto-inner {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 38px 0;
+      }
+
+      .manifesto-arrow {
+        display: none;
+      }
+
+      .manifesto p {
+        font-size: clamp(1.75rem, 7.6vw, 2.6rem);
+      }
+
+      .section-title {
+        font-size: clamp(2.7rem, 12vw, 4rem);
+      }
+
+      .sport-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .sport-tab {
+        min-height: 51px;
+        font-size: 8px;
+      }
+
+      .sport-panel {
+        border-radius: 22px;
+      }
+
+      .sport-image-wrap {
+        aspect-ratio: 4 / 3;
+      }
+
+      .sport-content {
+        min-height: 0;
+        padding: 26px 23px 28px;
+      }
+
+      .sport-content h3 {
+        font-size: 3.2rem;
+      }
+
+      .sport-stats {
+        gap: 8px;
+      }
+
+      .sport-stats strong {
+        font-size: 11px;
+      }
+
+      .sport-content .btn {
+        width: 100%;
+      }
+
+      .filter-row {
+        display: block;
+      }
+
+      .filter-label {
+        margin-bottom: 11px;
+      }
+
+      .filters {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        padding-bottom: 3px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .filters::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-btn {
+        flex: none;
+      }
+
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-panel {
+        max-height: 92vh;
+        border-radius: 18px;
+      }
+
+      .modal-close {
+        top: 14px;
+        right: 14px;
+        width: 42px;
+        height: 42px;
+      }
+
+      .modal-media {
+        aspect-ratio: 16 / 9;
+      }
+
+      .modal-content {
+        padding: 26px 22px 32px;
+      }
+
+      .modal-intro {
+        font-size: 15px;
+      }
+
+      .modal-sections h3 {
+        font-size: 1.25rem;
+      }
+
+      .field-group {
+        grid-template-columns: 1fr;
+      }
+
+      .pace-card {
+        border-radius: 22px;
+      }
+
+      .pace-result {
+        padding: 17px;
+      }
+
+      .kit-card {
+        border-radius: 22px;
+      }
+
+      .kit-foot {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 11px;
+      }
+
+      .newsletter {
+        padding: 76px 0;
+        border-radius: 34px 34px 0 0;
+      }
+
+      .newsletter-panel {
+        padding: 23px;
+        border-radius: 18px;
+      }
+
+      .email-row {
+        flex-direction: column;
+      }
+
+      .email-row .btn {
+        width: 100%;
+      }
+
+      .faq-item summary {
+        padding: 20px 38px 20px 0;
+        font-size: 15px;
+      }
+
+      .faq-answer {
+        padding-right: 20px;
+        font-size: 13.5px;
+      }
+
+      .footer-nav {
+        gap: 42px;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .brand-word small {
+        display: none;
+      }
+
+      .hero-visual {
+        min-height: 430px;
+      }
+
+      .hero-sticker {
+        width: 116px;
+        height: 116px;
+      }
+
+      .hero-sticker strong {
+        font-size: 33px;
+      }
+
+      .hero-main figcaption {
+        font-size: 7px;
+      }
+
+      .sport-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-main {
+        display: block;
+      }
+
+      .footer-nav {
+        margin-top: 32px;
+      }
+
+      .back-top {
+        margin-top: 28px;
+      }
+
+      .footer-bottom {
+        display: block;
+      }
+
+      .footer-bottom span {
+        display: block;
+        margin-top: 7px;
+      }
+    }
+
+    @media print {
+      .site-header,
+      .ticker,
+      .guide-modal,
+      .skip-link,
+      .back-top {
+        display: none !important;
+      }
+
+      .js [data-reveal] {
+        transform: none;
+      }
+
+      body {
+        background: #fff;
+        color: #000;
+      }
+
+      .hero,
+      .sports,
+      .training,
+      .gear,
+      .faq {
+        background: #fff;
+        color: #000;
+      }
+
+      .playbook,
+      .newsletter,
+      .site-footer {
+        background: #fff;
+        color: #000;
+      }
+
+      .guide-card,
+      .pace-card,
+      .kit-card,
+      .newsletter-panel {
+        break-inside: avoid;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .js [data-reveal] {
+        opacity: 1;
+        transform: none;
+      }
+
+      .ticker-track {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-run" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="14.2" cy="4.4" r="1.9"/>
+      <path d="M13.1 7.3 10.2 11l3.2 1.3-1.2 4.4"/>
+      <path d="M10.2 11 7.1 9.6"/>
+      <path d="m13.4 12.3 3.8 2 1.2 3.9"/>
+      <path d="m7.4 20.9 1.6-4.2 3.2-2.7"/>
+    </symbol>
+    <symbol id="i-strength" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6.4 7.6v8.8M3.4 9.3v5.4M17.6 7.6v8.8M20.6 9.3v5.4"/>
+      <path d="M6.4 12h11.2"/>
+    </symbol>
+    <symbol id="i-cycle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="5.4" cy="17.2" r="3.4"/>
+      <circle cx="18.6" cy="17.2" r="3.4"/>
+      <path d="m9 17.2 3.8-6.7 2.8 6.7M9 17.2l3.8-3.7h5.8"/>
+      <path d="m12.8 10.5-1.9-2.9h2.9"/>
+    </symbol>
+    <symbol id="i-swim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="16.1" cy="6.6" r="1.7"/>
+      <path d="M5.4 13.7c2.1-1.9 4.2-1.9 6.3 0s4.2 1.9 6.3 0 2.7-1.7 3.6-1.1"/>
+      <path d="M3 18.2c2.1-1.9 4.2-1.9 6.3 0s4.2 1.9 6.3 0 2.7-1.7 3.6-1.1"/>
+      <path d="m13.4 8.4-3.2 2.9"/>
+    </symbol>
+    <symbol id="i-tennis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="9.7" cy="8.1" rx="4.2" ry="5.4" transform="rotate(-37 9.7 8.1)"/>
+      <path d="m13.2 12.1 6.1 6.1"/>
+      <circle cx="18.3" cy="6.1" r="1.7"/>
+    </symbol>
+    <symbol id="i-hike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2.7 20.1 9.2 8.5l4.1 6.6 2.5-3.8 5.5 8.8H2.7Z"/>
+      <path d="m7.2 12 2-3.5 1.8 2.8"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="Fieldwork home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-word">FIELDWORK<small>The everyday sports guide</small></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary">
+        <a href="#sports">Sports</a>
+        <a href="#playbook">Playbook</a>
+        <a href="#training">Training</a>
+        <a href="#gear">Gear</a>
+        <a href="#faq">FAQ</a>
+        <a class="mobile-nav-cta" href="#newsletter">Join the club <span aria-hidden="true">↗</span></a>
+      </nav>
+
+      <a class="nav-cta" href="#newsletter">Join the club <span aria-hidden="true">↗</span></a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow" data-reveal>
+            <span class="status-dot" aria-hidden="true"></span>
+            Issue 04 · The movement issue
+          </div>
+
+          <h1 id="hero-title" data-reveal style="--delay:.06s">
+            <span class="hero-line">MOVE</span>
+            <span class="hero-line">BETTER.</span>
+            <span class="hero-line"><span class="outline">PLAY</span> LONGER.</span>
+          </h1>
+
+          <p class="hero-lede" data-reveal style="--delay:.12s">
+            A no-nonsense field guide for the weekend runner, the lunch-break lifter and anyone who'd rather be outside. Less hype. More play.
+          </p>
+
+          <div class="hero-actions" data-reveal style="--delay:.18s">
+            <a class="btn" href="#playbook">
+              Explore the playbook
+              <span class="btn-arrow" aria-hidden="true">↘</span>
+            </a>
+            <a class="text-link" href="#sports">Find your sport <span aria-hidden="true">→</span></a>
+          </div>
+
+          <div class="hero-meta" data-reveal style="--delay:.24s">
+            <div>
+              <strong>06</strong>
+              <span>sports covered</span>
+            </div>
+            <div>
+              <strong>15</strong>
+              <span>minutes to start</span>
+            </div>
+            <div>
+              <strong>0</strong>
+              <span>nonsense</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" data-reveal style="--delay:.16s">
+          <div class="hero-sun" aria-hidden="true"></div>
+
+          <figure class="hero-main">
+            <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="A sprinter set in the starting blocks on a red running track" fetchpriority="high">
+            <figcaption>
+              <span>01 / On your marks</span>
+              <span>Running</span>
+            </figcaption>
+          </figure>
+
+          <figure class="hero-small">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="An athlete lifting a barbell in a gym">
+            <span>Strength / 02</span>
+          </figure>
+
+          <div class="hero-sticker">
+            <span>The rule</span>
+            <strong>80<small>/</small>20</strong>
+            <p>Easy days easy.<br>Hard days hard.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>Run</span><i></i><span>Lift</span><i></i><span>Ride</span><i></i><span>Swim</span><i></i><span>Hike</span><i></i><span>Play</span><i></i><span>Recover</span><i></i><span>Repeat</span><i></i>
+        </div>
+        <div class="ticker-group">
+          <span>Run</span><i></i><span>Lift</span><i></i><span>Ride</span><i></i><span>Swim</span><i></i><span>Hike</span><i></i><span>Play</span><i></i><span>Recover</span><i></i><span>Repeat</span><i></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- MANIFESTO -->
+    <section class="manifesto" aria-label="Our philosophy">
+      <div class="container manifesto-inner">
+        <span class="manifesto-label">Our whole<br>philosophy / 001</span>
+        <p data-reveal>Start where you are. <em>Use what you have.</em> Keep showing up.</p>
+        <span class="manifesto-arrow" aria-hidden="true">↘</span>
+      </div>
+    </section>
+
+    <!-- SPORTS -->
+    <section class="section sports" id="sports" aria-labelledby="sports-title">
+      <div class="container">
+        <div class="section-head">
+          <div data-reveal>
+            <span class="section-kicker">01 / Find your lane</span>
+            <h2 class="section-title" id="sports-title">What do you feel like <em>moving?</em></h2>
+          </div>
+          <p class="section-intro" data-reveal style="--delay:.08s">
+            Six ways in, zero gatekeeping. Pick a sport to see the first three things that actually matter.
+          </p>
+        </div>
+
+        <div class="sport-tabs" role="tablist" aria-label="Choose a sport" data-reveal>
+          <button class="sport-tab is-active" id="sportTab-running" type="button" role="tab" aria-selected="true" aria-controls="sportPanel" tabindex="0" data-sport="running">
+            <svg aria-hidden="true"><use href="#i-run"></use></svg>
+            <span>Running</span>
+          </button>
+          <button class="sport-tab" id="sportTab-strength" type="button" role="tab" aria-selected="false" aria-controls="sportPanel" tabindex="-1" data-sport="strength">
+            <svg aria-hidden="true"><use href="#i-strength"></use></svg>
+            <span>Strength</span>
+          </button>
+          <button class="sport-tab" id="sportTab-cycling" type="button" role="tab" aria-selected="false" aria-controls="sportPanel" tabindex="-1" data-sport="cycling">
+            <svg aria-hidden="true"><use href="#i-cycle"></use></svg>
+            <span>Cycling</span>
+          </button>
+          <button class="sport-tab" id="sportTab-swimming" type="button" role="tab" aria-selected="false" aria-controls="sportPanel" tabindex="-1" data-sport="swimming">
+            <svg aria-hidden="true"><use href="#i-swim"></use></svg>
+            <span>Swimming</span>
+          </button>
+          <button class="sport-tab" id="sportTab-tennis" type="button" role="tab" aria-selected="false" aria-controls="sportPanel" tabindex="-1" data-sport="tennis">
+            <svg aria-hidden="true"><use href="#i-tennis"></use></svg>
+            <span>Tennis</span>
+          </button>
+          <button class="sport-tab" id="sportTab-hiking" type="button" role="tab" aria-selected="false" aria-controls="sportPanel" tabindex="-1" data-sport="hiking">
+            <svg aria-hidden="true"><use href="#i-hike"></use></svg>
+            <span>Hiking</span>
+          </button>
+        </div>
+
+        <div class="sport-panel" id="sportPanel" role="tabpanel" aria-labelledby="sportTab-running" tabindex="0" data-reveal style="--delay:.08s">
+          <div class="sport-image-wrap">
+            <img id="sportImage" src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Three runners silhouetted against a deep blue sky at dusk">
+            <span class="sport-image-tag" id="sportTag">01 / Endurance</span>
+            <span class="sport-image-note">Field approved</span>
+          </div>
+
+          <div class="sport-content">
+            <div class="sport-content-top">
+              <span class="sport-num" id="sportNum">01</span>
+              <span class="sport-label" id="sportLabel">MOVE / DAILY</span>
+            </div>
+            <h3 id="sportName">Running</h3>
+            <p class="sport-desc" id="sportDesc">
+              The simplest sport and the easiest one to overcomplicate. Start with a walk-run, keep most miles conversational, and let consistency do the heavy lifting.
+            </p>
+
+            <div class="sport-stats" id="sportStats">
+              <div><span>Time</span><strong>30–45 min</strong></div>
+              <div><span>Best for</span><strong>Solo or social</strong></div>
+              <div><span>Entry</span><strong>Shoes only</strong></div>
+            </div>
+
+            <div class="sport-steps">
+              <h4>Start here</h4>
+              <ul id="sportSteps">
+                <li>Run three times a week: two easy, one short quality session.</li>
+                <li>If you can't chat, slow down or take a walk break.</li>
+                <li>Add no more than 10% to your weekly distance.</li>
+              </ul>
+            </div>
+
+            <button class="btn btn-dark" id="sportCta" type="button" data-guide="5k">
+              Read the running guide
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYBOOK -->
+    <section class="playbook" id="playbook" aria-labelledby="playbook-title">
+      <div class="container">
+        <div class="section-head">
+          <div data-reveal>
+            <span class="section-kicker on-dark">02 / The playbook</span>
+            <h2 class="section-title" id="playbook-title">Good advice, <em>minus the noise.</em></h2>
+          </div>
+          <p class="section-intro" data-reveal style="--delay:.08s">
+            Six essential reads for getting started, getting stronger and staying in the game. No 47-step routines. No miracle gear.
+          </p>
+        </div>
+
+        <div class="filter-row" data-reveal>
+          <span class="filter-label">Filter by focus</span>
+          <div class="filters" role="group" aria-label="Filter guides">
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-filter="endurance" aria-pressed="false">Endurance</button>
+            <button class="filter-btn" type="button" data-filter="strength" aria-pressed="false">Strength</button>
+            <button class="filter-btn" type="button" data-filter="skill" aria-pressed="false">Skill</button>
+            <button class="filter-btn" type="button" data-filter="outdoors" aria-pressed="false">Outdoors</button>
+          </div>
+        </div>
+
+        <div class="guide-grid" id="guideGrid">
+          <article class="guide-card" data-category="endurance" data-reveal>
+            <div class="guide-media">
+              <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="A runner's orange shoes climbing concrete steps">
+              <span class="guide-badge">Running</span>
+            </div>
+            <div class="guide-body">
+              <div class="guide-meta"><span>Endurance</span><span>8 min read</span></div>
+              <h3 class="guide-title"><button class="guide-link" type="button" data-guide="5k">The 5K that doesn't hurt</button></h3>
+              <p class="guide-excerpt">A sensible plan for your first 5K — and the one workout that actually matters.</p>
+              <div class="guide-foot"><span>Read guide</span><span class="arrow" aria-hidden="true">↗</span></div>
+            </div>
+          </article>
+
+          <article class="guide-card" data-category="strength" data-reveal style="--delay:.05s">
+            <div class="guide-media">
+              <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="An athlete preparing to lift a barbell">
+              <span class="guide-badge">Strength</span>
+            </div>
+            <div class="guide-body">
+              <div class="guide-meta"><span>Strength</span><span>6 min read</span></div>
+              <h3 class="guide-title"><button class="guide-link" type="button" data-guide="lift">Lift heavy, recover light</button></h3>
+              <p class="guide-excerpt">Two sessions a week, five movements, zero gym-bro nonsense.</p>
+              <div class="guide-foot"><span>Read guide</span><span class="arrow" aria-hidden="true">↗</span></div>
+            </div>
+          </article>
+
+          <article class="guide-card" data-category="endurance" data-reveal style="--delay:.1s">
+            <div class="guide-media">
+              <img src="https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="A sleek black road bike photographed in a dark studio">
+              <span class="guide-badge">Cycling</span>
+            </div>
+            <div class="guide-body">
+              <div class="guide-meta"><span>Endurance</span><span>10 min read</span></div>
+              <h3 class="guide-title"><button class="guide-link" type="button" data-guide="cycle">Your first 50K</button></h3>
+              <p class="guide-excerpt">From coffee-shop loop to a confident 50 km, one weekend at a time.</p>
+              <div class="guide-foot"><span>Read guide</span><span class="arrow" aria-hidden="true">↗</span></div>
+            </div>
+          </article>
+
+          <article class="guide-card" data-category="skill" data-reveal>
+            <div class="guide-media">
+              <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="A swimmer mid-stroke in a blue pool">
+              <span class="guide-badge">Swimming</span>
+            </div>
+            <div class="guide-body">
+              <div class="guide-meta"><span>Skill</span><span>5 min read</span></div>
+              <h3 class="guide-title"><button class="guide-link" type="button" data-guide="swim">Breathe like a swimmer</button></h3>
+              <p class="guide-excerpt">The breathing fix that makes every length feel less like a fight.</p>
+              <div class="guide-foot"><span>Read guide</span><span class="arrow" aria-hidden="true">↗</span></div>
+            </div>
+          </article>
+
+          <article class="guide-card" data-category="skill" data-reveal style="--delay:.05s">
+            <div class="guide-media">
+              <img src="https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="A tennis player preparing to hit a forehand on a green court">
+              <span class="guide-badge">Tennis</span>
+            </div>
+            <div class="guide-body">
+              <div class="guide-meta"><span>Skill</span><span>7 min read</span></div>
+              <h3 class="guide-title"><button class="guide-link" type="button" data-guide="tennis">Serve smarter, not harder</button></h3>
+              <p class="guide-excerpt">Win more points by moving earlier, not swinging harder.</p>
+              <div class="guide-foot"><span>Read guide</span><span class="arrow" aria-hidden="true">↗</span></div>
+            </div>
+          </article>
+
+          <article class="guide-card" data-category="outdoors" data-reveal style="--delay:.1s">
+            <div class="guide-media">
+              <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Two hikers walking toward snow-covered mountains">
+              <span class="guide-badge">Hiking</span>
+            </div>
+            <div class="guide-body">
+              <div class="guide-meta"><span>Outdoors</span><span>7 min read</span></div>
+              <h3 class="guide-title"><button class="guide-link" type="button" data-guide="trail">Trail sense 101</button></h3>
+              <p class="guide-excerpt">Time on feet, better snacks and the art of turning around early.</p>
+              <div class="guide-foot"><span>Read guide</span><span class="arrow" aria-hidden="true">↗</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINING -->
+    <section class="section training" id="training" aria-labelledby="training-title">
+      <div class="container training-grid">
+        <div class="training-copy" data-reveal>
+          <span class="section-kicker">03 / Train with intent</span>
+          <h2 class="section-title" id="training-title">The weekly rhythm beats the <em>perfect plan.</em></h2>
+          <p>
+            You don't need a laboratory, a lactate test or a 20-week spreadsheet. You need a repeatable week, a little patience and the sense to back off when your body asks.
+          </p>
+
+          <div class="principle-list">
+            <div class="principle">
+              <span>01</span>
+              <div>
+                <h3>Keep most of it easy.</h3>
+                <p>Conversational pace isn't wasted training. It's the foundation that lets hard days be hard and recovery be real.</p>
+              </div>
+            </div>
+            <div class="principle">
+              <span>02</span>
+              <div>
+                <h3>Add a little, not a lot.</h3>
+                <p>More distance, more weight or more intensity — pick one lever at a time and nudge it. Consistency beats heroics.</p>
+              </div>
+            </div>
+            <div class="principle">
+              <span>03</span>
+              <div>
+                <h3>Recover like it's training.</h3>
+                <p>Sleep, food and easy days are where the work sticks. If you're always cooked, you're borrowing fitness, not building it.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="coach-note">
+            <span>Coach's note</span>
+            <p>“The best plan is the one you can repeat next week.”</p>
+          </div>
+        </div>
+
+        <div class="pace-card" data-reveal style="--delay:.08s">
+          <div class="pace-top">
+            <span>Pace check</span>
+            <span>Tool / 01</span>
+          </div>
+          <h3>Find your <em>honest</em> pace.</h3>
+          <p class="pace-intro">
+            Pace is a tool, not a personality. Drop in a recent result and find the effort your easy days should live at.
+          </p>
+
+          <form class="pace-form" id="paceForm" novalidate>
+            <div class="field-group">
+              <div class="field">
+                <label for="raceDistance">Distance</label>
+                <select id="raceDistance" name="distance">
+                  <option value="5">5 km</option>
+                  <option value="10">10 km</option>
+                  <option value="21.0975">Half marathon</option>
+                  <option value="42.195">Marathon</option>
+                </select>
+              </div>
+              <div class="field">
+                <span class="field-label" id="timeLabel">Finish time</span>
+                <div class="time-inputs" role="group" aria-labelledby="timeLabel">
+                  <label class="sr-only" for="timeMin">Minutes</label>
+                  <input id="timeMin" name="minutes" type="number" inputmode="numeric" min="0" max="999" value="25">
+                  <span aria-hidden="true">:</span>
+                  <label class="sr-only" for="timeSec">Seconds</label>
+                  <input id="timeSec" name="seconds" type="number" inputmode="numeric" min="0" max="59" value="00">
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-acid" type="submit">
+              Calculate my pace
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+            <p class="form-error" id="paceError" role="alert" hidden></p>
+          </form>
+
+          <div class="pace-result" aria-live="polite">
+            <div class="pace-primary">
+              <span>Your pace</span>
+              <div><strong id="paceKm">5:00</strong><small>/km</small></div>
+            </div>
+            <div class="pace-secondary">
+              <div>
+                <span>Per mile</span>
+                <strong id="paceMile">8:03</strong>
+              </div>
+              <div>
+                <span>Easy zone</span>
+                <strong id="easyZone">6:00–6:30</strong>
+              </div>
+            </div>
+            <p class="pace-note" id="paceNote">Based on 25:00 for 5 km. Most weekly running should sit 60–90 sec/km slower than this.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GEAR -->
+    <section class="section gear" id="gear" aria-labelledby="gear-title">
+      <div class="container gear-grid">
+        <div class="gear-copy" data-reveal>
+          <span class="section-kicker">04 / Pack light</span>
+          <h2 class="section-title" id="gear-title">Own less. <em>Use it more.</em></h2>
+          <p>
+            You don't need a new wardrobe to start. You need a short list of things that fit well, work hard and don't make excuses for you.
+          </p>
+
+          <div class="kit-tabs" role="group" aria-label="Choose a gear kit">
+            <button class="kit-tab is-active" type="button" data-kit="run" aria-pressed="true">Run</button>
+            <button class="kit-tab" type="button" data-kit="gym" aria-pressed="false">Gym</button>
+            <button class="kit-tab" type="button" data-kit="trail" aria-pressed="false">Trail</button>
+          </div>
+
+          <div class="gear-rule">
+            <span>The closet rule</span>
+            <p>“If you haven't used it in a year, you probably don't need it.”</p>
+          </div>
+        </div>
+
+        <div class="kit-card" data-reveal style="--delay:.08s">
+          <div class="kit-head">
+            <div>
+              <span>Kit check</span>
+              <h3 id="kitTitle">Run kit</h3>
+            </div>
+            <span class="kit-count" id="kitCount">0 / 6</span>
+          </div>
+
+          <progress class="progress-track" id="kitProgress" aria-label="Gear packed" max="6" value="0">0 of 6 items packed</progress>
+
+          <div class="kit-list" id="kitList"></div>
+
+          <div class="kit-foot">
+            <span>Check what's packed. Your list saves on this device.</span>
+            <button class="kit-reset" id="kitReset" type="button">Reset kit</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
+      <div class="container newsletter-inner">
+        <div class="newsletter-copy" data-reveal>
+          <span class="section-kicker on-dark">05 / The Sunday note</span>
+          <h2 class="section-title" id="newsletter-title">One good idea. <em>Every other Sunday.</em></h2>
+          <p>
+            A short, useful dispatch on training, recovery and the small habits that make sport stick. Written by people who'd rather be outside.
+          </p>
+        </div>
+
+        <div class="newsletter-panel" data-reveal style="--delay:.08s">
+          <span>Fieldwork letter</span>
+          <h3>Get the next field note.</h3>
+
+          <form id="newsForm" novalidate>
+            <label class="sr-only" for="newsEmail">Email address</label>
+            <div class="email-row">
+              <input id="newsEmail" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+              <button class="btn btn-acid" type="submit">
+                Subscribe
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <p class="form-error" id="newsError" role="alert" hidden>Please enter a valid email address.</p>
+            <p class="form-note">No spam. No gear hype. Unsubscribe whenever you like.</p>
+          </form>
+
+          <div class="success-message" id="newsSuccess" tabindex="-1" hidden>
+            <span class="success-mark" aria-hidden="true">✓</span>
+            <div>
+              <strong>You're on the list.</strong>
+              <p>Watch your inbox on Sunday. Bring a friend and a water bottle.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <div class="faq-copy" data-reveal>
+          <span class="section-kicker">06 / Questions</span>
+          <h2 class="section-title" id="faq-title">Asked, <em>answered.</em></h2>
+          <p>
+            Still curious? The best place to start is usually the sport closest to your front door. Everything else can wait.
+          </p>
+          <a class="text-link" href="#sports">Choose a sport <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="faq-list" data-reveal style="--delay:.08s">
+          <details class="faq-item" name="faq">
+            <summary>I'm starting from zero. What's the first move?</summary>
+            <p class="faq-answer">Pick something you can do twice this week without rearranging your life. A 20-minute walk-run, a beginner swim or a short full-body session all count. The first goal isn't fitness; it's a repeatable habit.</p>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>How do I fit training into a busy week?</summary>
+            <p class="faq-answer">Treat two sessions as non-negotiable and everything else as a bonus. Short sessions done consistently beat long sessions done occasionally. If a workout has to shrink, shrink it — don't skip it.</p>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>Do I need expensive gear?</summary>
+            <p class="faq-answer">No. Good shoes for your sport, clothes you can move in and a water bottle cover most of it. Spend money where it touches the ground or keeps you safe. Upgrade later, once you know you'll keep showing up.</p>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>How hard should easy days feel?</summary>
+            <p class="faq-answer">Easy means you could hold a conversation in full sentences. It should feel almost too easy. Most people run, ride and hike their easy days too hard — and then wonder why their hard days feel terrible.</p>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>What if I miss a week?</summary>
+            <p class="faq-answer">Pick up where you left off, slightly easier than before. Don't try to repay the missed sessions. Fitness is a long game; one week is a comma, not a full stop.</p>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>Can I train for two sports at once?</summary>
+            <p class="faq-answer">Yes, if one is your priority and the other is maintenance. Keep the main sport's key sessions, use the second for easy movement, and watch your sleep and soreness. If both are escalating at once, something will eventually break.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Fieldwork home">
+            <span class="brand-mark" aria-hidden="true">F</span>
+            <span class="brand-word">FIELDWORK<small>The everyday sports guide</small></span>
+          </a>
+          <p>Practical sport for real life. No ads. No affiliate links. Just movement, good advice and a reason to go outside.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer">
+          <div>
+            <h4>Explore</h4>
+            <a href="#sports">Sports</a>
+            <a href="#playbook">Playbook</a>
+            <a href="#training">Training</a>
+            <a href="#gear">Gear</a>
+          </div>
+          <div>
+            <h4>More</h4>
+            <a href="#newsletter">The Sunday note</a>
+            <a href="#faq">FAQ</a>
+            <a href="#top">Back to top</a>
+          </div>
+        </nav>
+
+        <a class="back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Fieldwork Sports Guide</span>
+        <span>Photography via Unsplash · Built for the love of the game</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GUIDE MODAL -->
+  <div class="guide-modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalIntro" hidden>
+    <div class="modal-backdrop" data-modal-close></div>
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close guide">✕</button>
+    <article class="modal-panel" tabindex="0" aria-label="Guide article">
+      <div class="modal-media">
+        <img id="modalImage" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+        <span class="modal-category" id="modalCategory"></span>
+      </div>
+      <div class="modal-content">
+        <div class="modal-kicker" id="modalRead"></div>
+        <h2 id="modalTitle">Guide</h2>
+        <p class="modal-intro" id="modalIntro"></p>
+        <div class="modal-sections" id="modalSections"></div>
+        <div class="modal-tip">
+          <span>Field note</span>
+          <p id="modalTip"></p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------
+         DATA
+      ------------------------------------------------------------ */
+      const UNSPLASH = 'https://images.unsplash.com/';
+
+      const sportData = {
+        running: {
+          name: 'Running',
+          tag: '01 / Endurance',
+          label: 'MOVE / DAILY',
+          num: '01',
+          desc: 'The simplest sport and the easiest one to overcomplicate. Start with a walk-run, keep most miles conversational, and let consistency do the heavy lifting.',
+          stats: [
+            ['Time', '30–45 min'],
+            ['Best for', 'Solo or social'],
+            ['Entry', 'Shoes only']
+          ],
+          steps: [
+            'Run three times a week: two easy, one short quality session.',
+            'If you can’t chat, slow down or take a walk break.',
+            'Add no more than 10% to your weekly distance.'
+          ],
+          image: UNSPLASH + 'photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1000&q=85',
+          alt: 'Three runners silhouetted against a deep blue sky at dusk',
+          guide: '5k',
+          cta: 'Read the running guide'
+        },
+        strength: {
+          name: 'Strength',
+          tag: '02 / Strength',
+          label: 'MOVE / STRONGER',
+          num: '02',
+          desc: 'Strength is the support system for everything else you love doing. Two focused sessions a week can change how you run, ride, carry groceries and age.',
+          stats: [
+            ['Time', '40 min'],
+            ['Best for', 'Busy weeks'],
+            ['Entry', 'Dumbbells or gym']
+          ],
+          steps: [
+            'Train two full-body sessions with a day between them.',
+            'Cover five patterns: squat, hinge, push, pull, carry.',
+            'Stop each set with two clean reps still in the tank.'
+          ],
+          image: UNSPLASH + 'photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=85',
+          alt: 'An athlete preparing to lift a loaded barbell in a gym',
+          guide: 'lift',
+          cta: 'Read the strength guide'
+        },
+        cycling: {
+          name: 'Cycling',
+          tag: '03 / Endurance',
+          label: 'MOVE / FARTHER',
+          num: '03',
+          desc: 'Low impact, high range. Cycling builds a big engine while asking surprisingly little of your joints — provided the bike fits.',
+          stats: [
+            ['Time', '60–90 min'],
+            ['Best for', 'Weekend explorers'],
+            ['Entry', 'A roadworthy bike']
+          ],
+          steps: [
+            'Book one long ride and two easy spins each week.',
+            'Add 5–10 km to the long ride, not to every ride.',
+            'Fuel every hour and learn to fix a flat.'
+          ],
+          image: UNSPLASH + 'photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=1000&q=85',
+          alt: 'Two road cyclists riding side by side along a coastal road',
+          guide: 'cycle',
+          cta: 'Read the cycling guide'
+        },
+        swimming: {
+          name: 'Swimming',
+          tag: '04 / Low impact',
+          label: 'MOVE / SMOOTHER',
+          num: '04',
+          desc: 'The rare workout that leaves you feeling better than when you started. Learn to relax in the water and the fitness follows.',
+          stats: [
+            ['Time', '30–40 min'],
+            ['Best for', 'Joint-friendly cardio'],
+            ['Entry', 'Pool + suit']
+          ],
+          steps: [
+            'Exhale fully underwater; inhale quickly above it.',
+            'Keep your head neutral and hips near the surface.',
+            'Use one drill per session instead of ten.'
+          ],
+          image: UNSPLASH + 'photo-1530549387789-4c1017266635?auto=format&fit=crop&w=1000&q=85',
+          alt: 'A swimmer mid-stroke in a bright blue pool',
+          guide: 'swim',
+          cta: 'Read the swimming guide'
+        },
+        tennis: {
+          name: 'Tennis',
+          tag: '05 / Skill',
+          label: 'MOVE / SHARPER',
+          num: '05',
+          desc: 'Part chess match, part repeated sprint. The best players aren’t always the hardest hitters — they’re the ones who arrive early.',
+          stats: [
+            ['Time', '60 min'],
+            ['Best for', 'Competitive minds'],
+            ['Entry', 'Racket + court']
+          ],
+          steps: [
+            'Split step as your opponent makes contact.',
+            'Recover to the middle before the next shot.',
+            'Build calves, hips and anti-rotation strength off court.'
+          ],
+          image: UNSPLASH + 'photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&w=1000&q=85',
+          alt: 'A tennis player preparing to hit a forehand on a green court',
+          guide: 'tennis',
+          cta: 'Read the tennis guide'
+        },
+        hiking: {
+          name: 'Hiking',
+          tag: '06 / Outdoors',
+          label: 'MOVE / OUTSIDE',
+          num: '06',
+          desc: 'Walking uphill with better snacks. Hiking is the most forgiving way to spend a day outside — and a sneaky good workout.',
+          stats: [
+            ['Time', '2–4 hrs'],
+            ['Best for', 'A weekend reset'],
+            ['Entry', 'Shoes + layers']
+          ],
+          steps: [
+            'Plan by time on feet, not distance on a map.',
+            'Walk the steep bits; save your energy for the descent.',
+            'Pack layers, water, food and a headlamp.'
+          ],
+          image: UNSPLASH + 'photo-1551632811-561732d1e306?auto=format&fit=crop&w=1000&q=85',
+          alt: 'Two hikers walking toward snow-covered mountains',
+          guide: 'trail',
+          cta: 'Read the hiking guide'
+        }
+      };
+
+      const guides = {
+        '5k': {
+          title: 'The 5K that doesn’t hurt',
+          category: 'Running',
+          read: '8 min read',
+          image: UNSPLASH + 'photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=1200&q=85',
+          alt: 'A runner’s orange shoes climbing concrete steps',
+          intro: 'A 5K is forgiving enough for a first race and honest enough to show you exactly where your fitness is. The goal isn’t to survive it. It’s to finish wanting another one.',
+          sections: [
+            ['Start with frequency, not pace.', 'Three runs a week is enough. Make two of them easy — genuinely easy — and keep the third short and purposeful. For the first month, don’t worry about speed. You’re building a habit and a base.'],
+            ['The one quality session.', 'After a 10-minute warm-up, run 6 × 1 minute comfortably hard with 2 minutes easy between. That’s 18 minutes of work and plenty of recovery. Stop when your form starts to slide.'],
+            ['Race week should feel boring.', 'Cut your mileage by roughly 40%, keep a couple of short bursts to stay sharp, and sleep like it’s part of the plan. Don’t cram. There is nothing to gain in the final seven days.'],
+            ['Run the first kilometre with your brain.', 'The start will feel easier than it should. Let people go. Settle into a pace you can hold, check in at halfway, and only then decide whether to press. A strong last kilometre beats a reckless first one.']
+          ],
+          tip: 'The talk test is your cheapest coach: if you can’t speak a full sentence on an easy run, you’re going too hard.'
+        },
+        lift: {
+          title: 'Lift heavy, recover light',
+          category: 'Strength',
+          read: '6 min read',
+          image: UNSPLASH + 'photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=85',
+          alt: 'An athlete preparing to lift a loaded barbell in a gym',
+          intro: 'Strength training isn’t a separate sport. It’s the support system for everything else you love doing. Two focused sessions a week can change how you run, ride, carry and age.',
+          sections: [
+            ['Learn five patterns.', 'Squat, hinge, push, pull and carry. Pick one solid exercise for each and repeat them long enough to get good. A full-body session can be five movements, three sets each, and out the door.'],
+            ['Start lighter than your ego.', 'Choose a weight where you could do two more clean reps at the end of every set. When all your reps feel controlled across two sessions, add a small amount — usually 2.5 kg or one progression step.'],
+            ['Take rest seriously.', 'Leave 48 hours between hard full-body sessions. Soreness is not the scoreboard. Feeling strong, moving well and wanting to come back are better signals.'],
+            ['Keep the boring work.', 'Eight to ten minutes of easy movement before lifting is not wasted time. Neither is a short walk on your off day. The basics are boring because they work.']
+          ],
+          tip: 'If your last rep looks the same as your first, you picked the right weight.'
+        },
+        cycle: {
+          title: 'Your first 50K',
+          category: 'Cycling',
+          read: '10 min read',
+          image: UNSPLASH + 'photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=1200&q=85',
+          alt: 'Two road cyclists riding side by side along a coastal road',
+          intro: 'Fifty kilometres sounds like a lot until you break it into four manageable rides. The trick is to build range slowly and spend more time on the bike than on the internet researching bikes.',
+          sections: [
+            ['Fit first.', 'Saddle height, reach and hand position matter more than carbon fibre. Your knee should have a slight bend at the bottom of the pedal stroke, and you should be able to ride with relaxed shoulders. A basic fit is the cheapest speed you’ll ever buy.'],
+            ['Build the long ride.', 'Keep two easy spins during the week and add 5–10 km to one weekend ride. If the long ride leaves you wrecked, repeat the same distance next week instead of adding more.'],
+            ['Fuel before you fade.', 'After the first hour, aim for 30–60 grams of carbohydrate per hour from food or drink. Sip regularly. Starting to eat when you’re already empty is like putting petrol in a car that has run out.'],
+            ['Practise the unglamorous stuff.', 'Know how to fix a flat, check your route and pack a layer for the weather you might get. A confident rider is usually a prepared one.']
+          ],
+          tip: 'If your hands or shoulders hurt, check your reach before blaming your fitness.'
+        },
+        swim: {
+          title: 'Breathe like a swimmer',
+          category: 'Swimming',
+          read: '5 min read',
+          image: UNSPLASH + 'photo-1530549387789-4c1017266635?auto=format&fit=crop&w=1200&q=85',
+          alt: 'A swimmer mid-stroke in a bright blue pool',
+          intro: 'Swimming rewards patience. The water doesn’t care how fit you are on land; it cares whether you can relax, exhale, and move in a straight line.',
+          sections: [
+            ['Exhale completely underwater.', 'Most new swimmers hold their breath, then panic at the next breath. Blow bubbles steadily through your nose or mouth while your face is in the water. When you turn to breathe, you only need to inhale.'],
+            ['Stop fighting the water.', 'Keep your head neutral — look down, not forward — and let your hips rise. Reach long rather than pulling harder. Water rewards a clean shape more than effort.'],
+            ['One drill, done well.', 'Try 4 × 50 metres of catch-up drill, where one hand waits at the front until the other finishes its pull. Then swim 100 metres and count your strokes. Fewer, smoother strokes are a better sign than thrashing.'],
+            ['A simple 30-minute session.', 'Warm up with 300 metres easy, do four 50s of your chosen drill, swim six 100s at a steady effort with 20 seconds rest, then finish with 200 easy. Adjust the distances, not the sequence.']
+          ],
+          tip: 'If you’re out of breath, you’re probably holding it. Hum your exhale.'
+        },
+        tennis: {
+          title: 'Serve smarter, not harder',
+          category: 'Tennis',
+          read: '7 min read',
+          image: UNSPLASH + 'photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&w=1200&q=85',
+          alt: 'A tennis player preparing to hit a forehand on a green court',
+          intro: 'Tennis is a movement sport disguised as a hitting sport. The players who look effortless are usually the ones who arrive early, recover to the middle and make the ball do the running.',
+          sections: [
+            ['Split step before contact.', 'As your opponent hits, make a small hop and land ready. You’ll be able to push in either direction immediately instead of starting from a flat-footed standstill.'],
+            ['Recover to neutral.', 'The shot is not over when the ball leaves your racket. Move back toward the middle, especially after a wide ball. The point is usually lost by the player who is still admiring their last shot.'],
+            ['Build a serve you can repeat.', 'A reliable serve starts with a consistent toss, a high contact point and legs that drive upward. Practise 20 serves to one target before chasing power. Accuracy under pressure beats a fast serve that only works in practice.'],
+            ['Train the body around the racket.', 'Calves, hips, shoulders and anti-rotation core work will do more for your game than another racket. Two short strength sessions a week are plenty.']
+          ],
+          tip: 'Watch the ball leave the strings before you move. Your first step will get faster.'
+        },
+        trail: {
+          title: 'Trail sense 101',
+          category: 'Hiking',
+          read: '7 min read',
+          image: UNSPLASH + 'photo-1551632811-561732d1e306?auto=format&fit=crop&w=1200&q=85',
+          alt: 'Two hikers walking toward snow-covered mountains',
+          intro: 'Trails aren’t roads with better views. They ask more of your ankles, your brain and your snack planning. Start with time on feet, not distance on a map.',
+          sections: [
+            ['Plan by time, not kilometres.', 'An hour on a flat path is not an hour up a mountain. A rough guide is 3–4 km per hour with climbing, but your legs know best. Choose a route with an easy exit and give yourself a generous turnaround time.'],
+            ['Walk the steep bits.', 'There is no prize for running every gradient. Power-hiking the climbs keeps your heart rate in check and saves your legs for the descent, where most trail fatigue happens.'],
+            ['Pack for the weather you might get.', 'A light shell, water, calories, a map and a small emergency blanket weigh very little and cover the situations you don’t plan for. Tell someone your route and expected return time.'],
+            ['Turn around with energy left.', 'Use one-third of your energy for the way out and keep two-thirds for the return. Turning around early is a skill, not a failure. The mountain will still be there.']
+          ],
+          tip: 'If you can’t carry it, wear it — or leave it. A light pack makes a long day better.'
+        }
+      };
+
+      const kitData = {
+        run: {
+          label: 'Run kit',
+          items: [
+            ['Daily trainers', 'Comfort beats carbon. Replace them after 500–700 km.'],
+            ['Technical tee', 'Any moisture-wicking fabric will do.'],
+            ['Light wind shell', 'For gusty starts and cold finishes.'],
+            ['Soft flask', 'Useful for any run over 45 minutes.'],
+            ['Anti-chafe balm', 'Small investment, big payoff.'],
+            ['Headlamp', 'For dark mornings and early finishes.']
+          ]
+        },
+        gym: {
+          label: 'Gym kit',
+          items: [
+            ['Flat, stable shoes', 'Squat in flat soles, not soft running foam.'],
+            ['Lifting belt (optional)', 'Useful once the loads get heavy.'],
+            ['Chalk or straps', 'For grip — not for ego.'],
+            ['Water bottle', 'Sip between sets, not just at the end.'],
+            ['Small towel', 'Leave the bench as you found it.'],
+            ['Training log', 'Progressive overload needs receipts.']
+          ]
+        },
+        trail: {
+          label: 'Trail kit',
+          items: [
+            ['Grippy trail shoes', 'Tread matters more than cushion on mud.'],
+            ['Light waterproof shell', 'Weather turns fast above the tree line.'],
+            ['Waterproof map case', 'Phones die; paper doesn’t.'],
+            ['Emergency blanket', 'Tiny, cheap and potentially life-saving.'],
+            ['High-energy snacks', 'Eat before you’re hungry.'],
+            ['Charged headlamp', 'Plus a spare battery.']
+          ]
+        }
+      };
+
+      /* ------------------------------------------------------------
+         HELPERS
+      ------------------------------------------------------------ */
+      const $ = (selector, scope = document) => scope.querySelector(selector);
+      const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+
+      /* ------------------------------------------------------------
+         HEADER / MOBILE NAV
+      ------------------------------------------------------------ */
+      const header = $('#siteHeader');
+      const menuToggle = $('#menuToggle');
+      const mainNav = $('#mainNav');
+
+      function updateHeader() {
+        header.classList.toggle('is-scrolled', window.scrollY > 14);
+      }
+
+      updateHeader();
+      window.addEventListener('scroll', updateHeader, { passive: true });
+
+      function setMenu(open) {
+        header.classList.toggle('nav-open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      }
+
+      menuToggle.addEventListener('click', function (event) {
+        event.stopPropagation();
+        setMenu(!header.classList.contains('nav-open'));
+      });
+
+      $$('a', mainNav).forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMenu(false);
+        });
+      });
+
+      document.addEventListener('click', function (event) {
+        if (header.classList.contains('nav-open') && !header.contains(event.target)) {
+          setMenu(false);
+        }
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && header.classList.contains('nav-open')) {
+          setMenu(false);
+          menuToggle.focus();
+        }
+      });
+
+      /* ------------------------------------------------------------
+         ACTIVE NAV
+      ------------------------------------------------------------ */
+      const navLinks = $$('.main-nav a[href^="#"]:not(.mobile-nav-cta)');
+      const sections = ['sports', 'playbook', 'training', 'gear', 'faq']
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window) {
+        const navObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach(function (link) {
+              link.classList.toggle('is-active', link.getAttribute('href') === '#' + entry.target.id);
+            });
+          });
+        }, { rootMargin: '-32% 0px -58% 0px', threshold: 0 });
+
+        sections.forEach(function (section) { navObserver.observe(section); });
+      }
+
+      /* ------------------------------------------------------------
+         REVEAL ON SCROLL
+      ------------------------------------------------------------ */
+      const revealElements = $$('[data-reveal]');
+
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+
+        revealElements.forEach(function (element) { revealObserver.observe(element); });
+      } else {
+        revealElements.forEach(function (element) { element.classList.add('is-visible'); });
+      }
+
+      /* ------------------------------------------------------------
+         SPORT SELECTOR
+      ------------------------------------------------------------ */
+      const sportTabs = $$('.sport-tab');
+      const sportPanel = $('#sportPanel');
+      const sportImage = $('#sportImage');
+      const sportTag = $('#sportTag');
+      const sportNum = $('#sportNum');
+      const sportLabel = $('#sportLabel');
+      const sportName = $('#sportName');
+      const sportDesc = $('#sportDesc');
+      const sportStats = $('#sportStats');
+      const sportSteps = $('#sportSteps');
+      const sportCta = $('#sportCta');
+      let swapTimer;
+
+      function selectSport(key, focusTab) {
+        const data = sportData[key];
+        if (!data) return;
+
+        sportTabs.forEach(function (tab) {
+          const active = tab.dataset.sport === key;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+        });
+
+        sportPanel.setAttribute('aria-labelledby', 'sportTab-' + key);
+        sportPanel.classList.add('is-swapping');
+        clearTimeout(swapTimer);
+
+        swapTimer = window.setTimeout(function () {
+          sportImage.src = data.image;
+          sportImage.alt = data.alt;
+          sportTag.textContent = data.tag;
+          sportNum.textContent = data.num;
+          sportLabel.textContent = data.label;
+          sportName.textContent = data.name;
+          sportDesc.textContent = data.desc;
+          sportStats.innerHTML = data.stats.map(function (stat) {
+            return '<div><span>' + stat[0] + '</span><strong>' + stat[1] + '</strong></div>';
+          }).join('');
+          sportSteps.innerHTML = data.steps.map(function (step) {
+            return '<li>' + step + '</li>';
+          }).join('');
+          sportCta.dataset.guide = data.guide;
+          sportCta.innerHTML = data.cta + ' <span class="btn-arrow" aria-hidden="true">↗</span>';
+          sportPanel.classList.remove('is-swapping');
+        }, 170);
+
+        if (focusTab) {
+          const activeTab = sportTabs.find(function (tab) { return tab.dataset.sport === key; });
+          if (activeTab) activeTab.focus();
+        }
+      }
+
+      sportTabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () {
+          selectSport(tab.dataset.sport, false);
+        });
+
+        tab.addEventListener('keydown', function (event) {
+          const keys = ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'];
+          if (!keys.includes(event.key)) return;
+          event.preventDefault();
+
+          let nextIndex = index;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % sportTabs.length;
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index - 1 + sportTabs.length) % sportTabs.length;
+          if (event.key === 'Home') nextIndex = 0;
+          if (event.key === 'End') nextIndex = sportTabs.length - 1;
+
+          selectSport(sportTabs[nextIndex].dataset.sport, true);
+        });
+      });
+
+      /* ------------------------------------------------------------
+         GUIDE FILTER
+      ------------------------------------------------------------ */
+      const filterButtons = $$('.filter-btn');
+      const guideCards = $$('.guide-card');
+
+      function applyFilter(filter) {
+        filterButtons.forEach(function (button) {
+          const active = button.dataset.filter === filter;
+          button.classList.toggle('is-active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+
+        guideCards.forEach(function (card) {
+          const show = filter === 'all' || card.dataset.category === filter;
+          card.hidden = !show;
+        });
+      }
+
+      filterButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          applyFilter(button.dataset.filter);
+        });
+      });
+
+      /* ------------------------------------------------------------
+         GUIDE MODAL
+      ------------------------------------------------------------ */
+      const modal = $('#guideModal');
+      const modalClose = $('#modalClose');
+      const modalImage = $('#modalImage');
+      const modalCategory = $('#modalCategory');
+      const modalRead = $('#modalRead');
+      const modalTitle = $('#modalTitle');
+      const modalIntro = $('#modalIntro');
+      const modalSections = $('#modalSections');
+      const modalTip = $('#modalTip');
+      let lastFocused = null;
+
+      function openGuide(id) {
+        const guide = guides[id];
+        if (!guide) return;
+
+        lastFocused = document.activeElement;
+        modalImage.src = guide.image;
+        modalImage.alt = guide.alt;
+        modalCategory.textContent = guide.category;
+        modalRead.textContent = guide.category + ' · ' + guide.read;
+        modalTitle.textContent = guide.title;
+        modalIntro.textContent = guide.intro;
+        modalSections.innerHTML = guide.sections.map(function (section) {
+          return '<h3>' + section[0] + '</h3><p>' + section[1] + '</p>';
+        }).join('');
+        modalTip.textContent = guide.tip;
+
+        modal.hidden = false;
+        document.body.classList.add('modal-open');
+        window.requestAnimationFrame(function () {
+          modal.classList.add('is-open');
+        });
+        modalClose.focus();
+      }
+
+      function closeGuide() {
+        modal.classList.remove('is-open');
+        modal.hidden = true;
+        document.body.classList.remove('modal-open');
+        if (lastFocused && typeof lastFocused.focus === 'function') {
+          lastFocused.focus();
+        }
+      }
+
+      $$('[data-guide]').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          openGuide(trigger.dataset.guide);
+        });
+      });
+
+      modalClose.addEventListener('click', closeGuide);
+      $('[data-modal-close]', modal).addEventListener('click', closeGuide);
+
+      document.addEventListener('keydown', function (event) {
+        if (modal.hidden) return;
+
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          closeGuide();
+          return;
+        }
+
+        if (event.key === 'Tab') {
+          const focusable = $$('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])', modal)
+            .filter(function (element) {
+              return element.getClientRects().length > 0 && window.getComputedStyle(element).visibility !== 'hidden';
+            });
+          if (!focusable.length) return;
+
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      /* ------------------------------------------------------------
+         PACE CALCULATOR
+      ------------------------------------------------------------ */
+      const paceForm = $('#paceForm');
+      const distanceSelect = $('#raceDistance');
+      const timeMin = $('#timeMin');
+      const timeSec = $('#timeSec');
+      const paceKm = $('#paceKm');
+      const paceMile = $('#paceMile');
+      const easyZone = $('#easyZone');
+      const paceNote = $('#paceNote');
+      const paceError = $('#paceError');
+
+      function formatTime(totalSeconds) {
+        const rounded = Math.round(totalSeconds);
+        const minutes = Math.floor(rounded / 60);
+        const seconds = rounded % 60;
+        return minutes + ':' + String(seconds).padStart(2, '0');
+      }
+
+      function calculatePace(event) {
+        if (event) event.preventDefault();
+
+        const distance = parseFloat(distanceSelect.value);
+        const minutes = parseInt(timeMin.value, 10);
+        const seconds = parseInt(timeSec.value, 10);
+        const minValue = Number.isFinite(minutes) ? Math.max(0, minutes) : 0;
+        const secValue = Number.isFinite(seconds) ? seconds : 0;
+
+        if (secValue < 0 || secValue > 59) {
+          paceError.textContent = 'Seconds need to be between 0 and 59.';
+          paceError.hidden = false;
+          timeSec.focus();
+          return;
+        }
+
+        const totalSeconds = (minValue * 60) + secValue;
+
+        if (totalSeconds < 600) {
+          paceError.textContent = 'Give us a finish time of at least 10 minutes.';
+          paceError.hidden = false;
+          timeMin.focus();
+          return;
+        }
+
+        paceError.hidden = true;
+
+        const pacePerKm = totalSeconds / distance;
+        const pacePerMile = pacePerKm * 1.609344;
+        const easyLow = pacePerKm + 60;
+        const easyHigh = pacePerKm + 90;
+        const distanceLabel = distanceSelect.options[distanceSelect.selectedIndex].text;
+
+        paceKm.textContent = formatTime(pacePerKm);
+        paceMile.textContent = formatTime(pacePerMile);
+        easyZone.textContent = formatTime(easyLow) + '–' + formatTime(easyHigh);
+        paceNote.textContent = 'Based on ' + formatTime(totalSeconds) + ' for ' + distanceLabel + '. Most weekly running should sit 60–90 sec/km slower than this.';
+      }
+
+      paceForm.addEventListener('submit', calculatePace);
+      [timeMin, timeSec].forEach(function (input) {
+        input.addEventListener('input', function () {
+          paceError.hidden = true;
+        });
+      });
+      calculatePace();
+
+      /* ------------------------------------------------------------
+         GEAR CHECKLIST
+      ------------------------------------------------------------ */
+      const kitTabs = $$('.kit-tab');
+      const kitTitle = $('#kitTitle');
+      const kitCount = $('#kitCount');
+      const kitProgress = $('#kitProgress');
+      const kitList = $('#kitList');
+      const kitReset = $('#kitReset');
+      const storageKey = 'fieldwork-kit-v1';
+      let activeKit = 'run';
+      let kitState = { run: [], gym: [], trail: [] };
+
+      try {
+        const saved = JSON.parse(window.localStorage.getItem(storageKey));
+        if (saved && typeof saved === 'object') {
+          ['run', 'gym', 'trail'].forEach(function (key) {
+            if (Array.isArray(saved[key])) {
+              kitState[key] = saved[key].filter(function (item) { return typeof item === 'string'; });
+            }
+          });
+        }
+      } catch (error) {
+        /* Storage can be unavailable; the checklist still works in memory. */
+      }
+
+      function saveKitState() {
+        try {
+          window.localStorage.setItem(storageKey, JSON.stringify(kitState));
+        } catch (error) {
+          /* Ignore storage failures. */
+        }
+      }
+
+      function updateKitProgress() {
+        const kit = kitData[activeKit];
+        const total = kit.items.length;
+        const checked = kitState[activeKit].length;
+
+        kitCount.textContent = checked + ' / ' + total;
+        kitProgress.max = total;
+        kitProgress.value = checked;
+        kitProgress.textContent = checked + ' of ' + total + ' items packed';
+        kitProgress.setAttribute('aria-valuetext', checked + ' of ' + total + ' items packed');
+      }
+
+      function renderKit() {
+        const kit = kitData[activeKit];
+        kitTitle.textContent = kit.label;
+
+        kitTabs.forEach(function (tab) {
+          const active = tab.dataset.kit === activeKit;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-pressed', String(active));
+        });
+
+        kitList.innerHTML = kit.items.map(function (item, index) {
+          const id = activeKit + '-' + index;
+          const checked = kitState[activeKit].includes(id);
+          return '<label class="kit-item">' +
+            '<input class="kit-check" type="checkbox" data-kit-item="' + id + '"' + (checked ? ' checked' : '') + '>' +
+            '<span class="check-box" aria-hidden="true"></span>' +
+            '<span class="kit-copy"><span class="kit-name">' + item[0] + '</span><span class="kit-note">' + item[1] + '</span></span>' +
+            '</label>';
+        }).join('');
+
+        updateKitProgress();
+      }
+
+      kitTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeKit = tab.dataset.kit;
+          renderKit();
+        });
+      });
+
+      kitList.addEventListener('change', function (event) {
+        const input = event.target.closest('.kit-check');
+        if (!input) return;
+
+        const id = input.dataset.kitItem;
+        if (input.checked) {
+          if (!kitState[activeKit].includes(id)) kitState[activeKit].push(id);
+        } else {
+          kitState[activeKit] = kitState[activeKit].filter(function (item) { return item !== id; });
+        }
+
+        saveKitState();
+        updateKitProgress();
+      });
+
+      kitReset.addEventListener('click', function () {
+        kitState[activeKit] = [];
+        saveKitState();
+        renderKit();
+      });
+
+      renderKit();
+
+      /* ------------------------------------------------------------
+         NEWSLETTER
+      ------------------------------------------------------------ */
+      const newsForm = $('#newsForm');
+      const newsEmail = $('#newsEmail');
+      const newsError = $('#newsError');
+      const newsSuccess = $('#newsSuccess');
+
+      newsForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const email = newsEmail.value.trim();
+        const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+
+        if (!validEmail) {
+          newsError.hidden = false;
+          newsEmail.setAttribute('aria-invalid', 'true');
+          newsEmail.focus();
+          return;
+        }
+
+        newsError.hidden = true;
+        newsEmail.removeAttribute('aria-invalid');
+        newsForm.hidden = true;
+        newsSuccess.hidden = false;
+        newsSuccess.focus();
+      });
+
+      newsEmail.addEventListener('input', function () {
+        newsError.hidden = true;
+        newsEmail.removeAttribute('aria-invalid');
+      });
+
+      /* ------------------------------------------------------------
+         FAQ — ONE OPEN AT A TIME (FALLBACK)
+      ------------------------------------------------------------ */
+      const faqItems = $$('.faq-item');
+      faqItems.forEach(function (item) {
+        item.addEventListener('toggle', function () {
+          if (!item.open) return;
+          faqItems.forEach(function (other) {
+            if (other !== item) other.open = false;
+          });
+        });
+      });
+
+      /* ------------------------------------------------------------
+         FOOTER YEAR
+      ------------------------------------------------------------ */
+      $('#year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
