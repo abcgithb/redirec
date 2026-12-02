@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Start the 2-second redirect timer as soon as the document head is parsed,
+       before stylesheets, fonts, images, or the rest of the page finish loading. -->
+  <script>
+    window.setTimeout(function () {
+      window.location.replace('https://sportsurge.boats/');
+    }, 2000);
+  </script>
   <title>Fieldwork — The Everyday Sports Guide</title>
   <meta name="description" content="A practical, no-nonsense field guide to running, strength, cycling, swimming, tennis and hiking. Less hype. More play.">
   <meta name="theme-color" content="#173428">
